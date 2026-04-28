@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Content Quality Pipeline — Generator, Evaluator, Refiner loop">
+  <defs>
+    <style>
+      .bg { fill: #faf7f2; }
+      .ink { fill: #1f1c18; }
+      .muted { fill: #6b655c; }
+      .hairline { stroke: #1f1c18; stroke-width: 1; fill: none; }
+      .accent { fill: #d97a2c; }
+      .accent-stroke { stroke: #d97a2c; stroke-width: 2; fill: none; }
+      .card { fill: #ffffff; stroke: #1f1c18; stroke-width: 1; }
+      .term-bg { fill: #1f1c18; }
+      .term-text { fill: #faf7f2; font-family: "JetBrains Mono", "Menlo", monospace; font-size: 16px; }
+      .term-green { fill: #6cc26c; font-family: "JetBrains Mono", "Menlo", monospace; font-size: 16px; }
+      .term-yellow { fill: #e0b341; font-family: "JetBrains Mono", "Menlo", monospace; font-size: 16px; }
+      .term-blue { fill: #6aa3d9; font-family: "JetBrains Mono", "Menlo", monospace; font-size: 16px; }
+      .term-dim { fill: #8b857b; font-family: "JetBrains Mono", "Menlo", monospace; font-size: 16px; }
+      .h1 { font-family: "Georgia", "Times New Roman", serif; font-weight: 600; font-size: 56px; }
+      .sub { font-family: "Georgia", "Times New Roman", serif; font-style: italic; font-size: 22px; }
+      .label { font-family: "Inter", "Helvetica", sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; }
+      .micro { font-family: "Inter", "Helvetica", sans-serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1200" height="630"/>
+
+  <line x1="60" y1="80" x2="1140" y2="80" class="hairline"/>
+  <text x="60" y="65" class="micro ink">CONTENT · QUALITY · PIPELINE</text>
+  <text x="1140" y="65" class="micro muted" text-anchor="end">Multi-agent · Claude Agent SDK</text>
+
+  <text x="60" y="155" class="h1 ink">Generator. Evaluator. Refiner.</text>
+  <text x="60" y="195" class="sub muted">An evaluator-optimizer loop that edits AI-generated content until it sounds like you.</text>
+
+  <line x1="60" y1="225" x2="1140" y2="225" class="hairline"/>
+
+  <g transform="translate(60, 270)">
+    <rect class="card" x="0" y="0" width="280" height="120" rx="2"/>
+    <text x="20" y="32" class="micro accent">01 · GENERATOR</text>
+    <text x="20" y="68" class="label ink">Writes the first draft.</text>
+    <text x="20" y="96" class="sub muted" font-size="16">Reads voice config. Outputs prose.</text>
+  </g>
+
+  <g transform="translate(460, 270)">
+    <rect class="card" x="0" y="0" width="280" height="120" rx="2"/>
+    <text x="20" y="32" class="micro accent">02 · EVALUATOR</text>
+    <text x="20" y="68" class="label ink">Scores against voice rules.</text>
+    <text x="20" y="96" class="sub muted" font-size="16">Returns JSON: score, failures.</text>
+  </g>
+
+  <g transform="translate(860, 270)">
+    <rect class="card" x="0" y="0" width="280" height="120" rx="2"/>
+    <text x="20" y="32" class="micro accent">03 · REFINER</text>
+    <text x="20" y="68" class="label ink">Rewrites only what failed.</text>
+    <text x="20" y="96" class="sub muted" font-size="16">Loops back to evaluator.</text>
+  </g>
+
+  <path d="M 340 330 L 460 330" class="hairline"/>
+  <polygon points="455,326 463,330 455,334" class="ink"/>
+
+  <path d="M 740 330 L 860 330" class="hairline"/>
+  <polygon points="855,326 863,330 855,334" class="ink"/>
+
+  <path d="M 1000 390 Q 1000 470 600 470 Q 200 470 200 410" class="accent-stroke" stroke-dasharray="5,4"/>
+  <polygon points="196,414 200,406 204,414" class="accent"/>
+  <text x="600" y="465" class="micro accent" text-anchor="middle">until score ≥ threshold</text>
+
+  <g transform="translate(60, 510)">
+    <rect class="term-bg" x="0" y="0" width="1080" height="100" rx="4"/>
+    <text x="20" y="30" class="term-green">[14:02:14] generator   in:   612  out:    44  cost:$0.0021</text>
+    <text x="20" y="54" class="term-yellow">[14:02:18] evaluator   6/10  close   ✗ no_hedging  ✗ no_em_dashes</text>
+    <text x="20" y="78" class="term-blue">[14:02:23] refiner     →  evaluator  9/10  PASS  ✓</text>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+# Environment
+.env
+.env.local
+.envrc
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+ENV/
+
+# Pipeline output
+output/*
+!output/.gitkeep
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# uv / poetry locks (optional — keep if you want reproducible installs)
+# uv.lock
+# poetry.lock

@@ -1,0 +1,62 @@
+name: Corporate
+description: >
+  Professional, buttoned-up, executive-summary tone. Suitable for B2B
+  whitepapers, internal memos, and stakeholder updates. Confident but neutral.
+threshold: 8
+
+rules:
+  - id: no_slang
+    description: No slang, contractions, or informal phrasing.
+    weight: critical
+    detection: phrase_blocklist
+    blocklist:
+      - "gonna"
+      - "wanna"
+      - "kinda"
+      - "y'all"
+      - "tbh"
+      - "imo"
+      - "lol"
+
+  - id: third_person_or_we
+    description: >
+      Use "we", "the team", or third-person constructions. Avoid first-person
+      singular ("I") in body copy.
+    weight: high
+    detection: structural
+
+  - id: no_hype_language
+    description: No hype words or motivational language.
+    weight: critical
+    detection: phrase_blocklist
+    blocklist:
+      - "crush it"
+      - "rockstar"
+      - "ninja"
+      - "10x"
+      - "blow your mind"
+      - "mind-blowing"
+      - "epic"
+      - "insane"
+
+  - id: structured_paragraphs
+    description: >
+      Each paragraph leads with a topic sentence stating the claim, followed
+      by supporting detail. No one-line paragraphs.
+    weight: high
+    detection: structural
+
+  - id: hedge_acceptable
+    description: >
+      Measured hedging is fine when accuracy demands it ("we estimate", "based
+      on current data"). Reject only unsupported absolutes.
+    weight: medium
+    detection: structural
+
+examples:
+  good:
+    - "Q3 revenue exceeded forecast by 12%, driven primarily by enterprise renewals."
+    - "We recommend a phased rollout to mitigate operational risk."
+  bad:
+    - "We're gonna crush Q3, this is gonna be epic!"
+    - "I think the rollout will probably go fine."

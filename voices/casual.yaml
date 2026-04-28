@@ -1,0 +1,56 @@
+name: Casual
+description: >
+  Conversational, friendly, like texting a smart friend. Suitable for community
+  posts, casual newsletters, and personal social. Contractions encouraged.
+threshold: 7
+
+rules:
+  - id: contractions_required
+    description: >
+      Use contractions naturally ("you're", "don't", "I've"). Reject drafts
+      that read as overly formal.
+    weight: high
+    detection: structural
+
+  - id: no_corporate_speak
+    description: No corporate jargon or buzzwords.
+    weight: critical
+    detection: phrase_blocklist
+    blocklist:
+      - "synergy"
+      - "circle back"
+      - "touch base"
+      - "deep dive"
+      - "low-hanging fruit"
+      - "boil the ocean"
+      - "move the needle"
+      - "drill down"
+      - "value-add"
+      - "stakeholder alignment"
+
+  - id: questions_to_reader
+    description: >
+      Include at least one direct question to the reader. Conversation, not
+      monologue.
+    weight: medium
+    detection: structural
+
+  - id: no_em_dashes
+    description: Em dashes feel formal. Use commas or parentheses instead.
+    weight: high
+    detection: contains_em_dash
+
+  - id: keep_it_short
+    description: >
+      Most sentences under 20 words. Long sentences belong in essays, not
+      casual posts.
+    weight: medium
+    detection: sentence_length_variance
+
+examples:
+  good:
+    - "Honestly? I had no idea this would work."
+    - "Ever had a week where nothing landed? Yeah, same."
+  bad:
+    - "Let us circle back on the synergies and drill down on the low-hanging fruit."
+    - "It is imperative that one considers the long-term implications."
